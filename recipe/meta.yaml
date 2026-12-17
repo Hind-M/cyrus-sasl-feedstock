@@ -26,7 +26,7 @@ source:
     # https://src.fedoraproject.org/rpms/cyrus-sasl/blob/388b80c6a8f93667587b4ac2e7992d0aa1c431f9/f/cyrus-sasl-2.1.28-gcc15.patch
     - patches/0008-Add-compatibility-for-gcc-15.patch           # [unix]
 build:
-  number: 2
+  number: 3
   missing_dso_whitelist:   # [osx]
     - /usr/lib/libresolv.9.dylib  # [osx]
     - /usr/lib/libpam.2.dylib     # [osx]
@@ -66,7 +66,12 @@ requirements:
 test:
   commands:
     - echo "DONE"
-    - if not exist %LIBRARY_LIB%\\libsasl.lib exit 1  # [win]
+    - if not exist %LIBRARY_LIB%\\libsasl.lib exit 1               # [win]
+    - if not exist "%LIBRARY_BIN%\\sasl2" exit 1                   # [win]
+    - if exist "%LIBRARY_BIN%\\saslSRP.dll" exit 1                 # [win]
+    - if exist "%LIBRARY_BIN%\\sasl2\\saslSRP.dll" exit 1          # [win]
+    - test -d "$PREFIX/lib/sasl2"                                  # [unix]
+    - test -z "$(find "$PREFIX/lib/sasl2" -iname '*srp*' -print)"  # [unix]
 
 about:
   home: https://www.cyrusimap.org/sasl/
