@@ -70,7 +70,7 @@ requirements:
       then: libxcrypt
     - if: win
       then:
-        - libdb ==6.2.*
+        - libdb 6.2.*
         - sqlite
         - ldap3
   run:
